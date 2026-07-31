@@ -296,9 +296,8 @@ if (contactForm) {
     try {
       const response = await fetch(contactForm.action, {
         method: contactForm.method,
-        body: JSON.stringify(Object.fromEntries(formData)),
+        body: formData,
         headers: {
-          'Content-Type': 'application/json',
           'Accept': 'application/json'
         }
       });
@@ -309,8 +308,8 @@ if (contactForm) {
         statusNode.classList.remove("is-error");
         statusNode.classList.add("is-success");
       } else {
-        const data = await response.json().catch(() => null);
-        statusNode.textContent = data && data.error ? data.error : "Ошибка отправки. Попробуйте еще раз.";
+        const data = await response.json();
+        statusNode.textContent = data.errors ? data.errors.map(error => error.message).join(', ') : "Ошибка отправки. Попробуйте еще раз.";
         statusNode.classList.remove("is-success");
         statusNode.classList.add("is-error");
       }
